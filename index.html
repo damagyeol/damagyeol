@@ -1023,17 +1023,16 @@
     border:1px solid rgba(42,37,33,.16);
   }
   .rvm-cancel:hover{color:var(--text);border-color:rgba(42,37,33,.34)}
-  .rvm-done,.rvm-fail{display:grid;gap:12px;justify-items:start;margin-top:22px}
+  .rvm-done{display:grid;gap:12px;justify-items:start;margin-top:22px}
   .rvm-done-ico{
     width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
     font-size:19px;color:#8a6f3c;border:1px solid rgba(201,169,106,.6);background:rgba(201,169,106,.14);
   }
   .rvm-done-t{margin:0;font-family:var(--serif);font-size:16.5px;line-height:1.6;color:var(--text)}
   .rvm-done-s{margin:0;font-size:12.5px;line-height:1.85;color:var(--muted)}
-  .rvm-fail p{margin:0;font-size:12.5px;line-height:1.85;color:var(--text)}
-  .rvm-fail .btn{width:100%;height:50px}
-  @media (min-width:520px){.rvm-fail .btn{width:auto;min-width:230px}}
-  .rvm-fail-copy{margin:0;padding:11px 13px;max-height:130px;overflow:auto;white-space:pre-line;
+  .rvm-done .btn{width:100%;height:50px}
+  @media (min-width:520px){.rvm-done .btn{width:auto;min-width:230px}}
+  .rvm-done-copy{margin:0;padding:11px 13px;width:100%;max-height:170px;overflow:auto;white-space:pre-wrap;
     font-family:var(--sans);font-size:11.5px;line-height:1.75;color:var(--muted);
     border:1px solid rgba(42,37,33,.14);background:#fff}
 
@@ -1938,26 +1937,22 @@
         <p class="rvm-err" id="rvmBodyErr" hidden>후기를 10자 이상 적어 주세요.</p>
       </div>
 
-      <p class="rvm-note">작성하신 후기는 대표님 확인 후 홈페이지에 소중히 공개됩니다.</p>
+      <p class="rvm-note">후기를 작성하시면 내용이 자동으로 복사됩니다. 담아결 카카오톡 채널에 붙여넣어 보내주시면 대표님 확인 후 홈페이지에 공개됩니다.</p>
 
       <div class="rvm-actions">
-        <button type="submit" class="btn btn-gold" id="rvmSubmit">후기 보내기</button>
+        <button type="submit" class="btn btn-gold" id="rvmSubmit">후기 복사하고 카톡으로 보내기</button>
         <button type="button" class="rvm-cancel" id="rvmCancel">취소</button>
       </div>
     </form>
 
     <div class="rvm-done" id="rvmDone" hidden>
       <div class="rvm-done-ico" aria-hidden="true">✓</div>
-      <p class="rvm-done-t">소중한 후기가 접수되었습니다!</p>
-      <p class="rvm-done-s">대표님 확인 후 홈페이지에 반영됩니다. 남겨주셔서 진심으로 감사합니다.</p>
+      <p class="rvm-done-t">후기 내용이 복사되었어요</p>
+      <p class="rvm-done-s">아래 버튼을 눌러 담아결 카카오톡 채널 채팅창에 붙여넣어 보내 주세요. 대표님 확인 후 홈페이지에 소중히 반영됩니다.</p>
+      <pre class="rvm-done-copy" id="rvmDoneCopy"></pre>
+      <a class="btn btn-gold" id="rvmKakao" href="https://pf.kakao.com/_xdxdpKX/friend" target="_blank" rel="noopener">💬 카카오톡 채널 열기</a>
+      <button type="button" class="btn btn-line-d" id="rvmAgain">다시 복사하기</button>
       <button type="button" class="btn btn-line-d" id="rvmDoneClose">닫기</button>
-    </div>
-
-    <div class="rvm-fail" id="rvmFail" hidden>
-      <p>바로 전송이 어려워 후기 내용을 복사했어요. 카카오톡 채널로 붙여넣어 보내주시면 바로 반영해 드릴게요!</p>
-      <a class="btn btn-gold" href="https://pf.kakao.com/_xdxdpKX/friend" target="_blank" rel="noopener">카카오톡 채널로 보내기</a>
-      <pre class="rvm-fail-copy" id="rvmFailCopy"></pre>
-      <button type="button" class="btn btn-line-d" id="rvmFailClose">닫기</button>
     </div>
   </div>
 </div>
@@ -2380,12 +2375,11 @@
     rvl.addEventListener('click', function (e) { if (e.target === rvl) closeRvPhoto(); });
   }
 
-  /* ---------- review: 작성 모달 ---------- */
+  /* ---------- review: 작성 모달 (카톡 채널 전송 방식) ---------- */
   var rvm = $('#reviewModal'), rvmOpen = $('#rvOpen'), rvmClose = $('#rvmClose'),
       rvmCancel = $('#rvmCancel'), rvmForm = $('#rvmForm'), rvmSubmit = $('#rvmSubmit'),
-      rvmDone = $('#rvmDone'), rvmFail = $('#rvmFail'), rvmFailCopy = $('#rvmFailCopy');
-  var rvmLast = null, rvmRating = 5;
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/damagyeol.film@gmail.com';
+      rvmDone = $('#rvmDone'), rvmDoneCopy = $('#rvmDoneCopy');
+  var rvmLast = null, rvmRating = 5, rvmText = '';
 
   function openRvModal() {
     if (!rvm) return;
@@ -2395,7 +2389,6 @@
     document.body.style.overflow = 'hidden';
     rvmForm.hidden = false;
     rvmDone.hidden = true;
-    rvmFail.hidden = true;
     setTimeout(function () { var n = $('#rvmName'); if (n) n.focus(); }, 80);
   }
   function closeRvModal() {
@@ -2409,9 +2402,22 @@
   if (rvmClose) rvmClose.addEventListener('click', closeRvModal);
   if (rvmCancel) rvmCancel.addEventListener('click', closeRvModal);
   if (rvm) rvm.addEventListener('click', function (e) { if (e.target === rvm) closeRvModal(); });
-  var rvmDoneClose = $('#rvmDoneClose'), rvmFailClose = $('#rvmFailClose');
+  var rvmDoneClose = $('#rvmDoneClose'), rvmAgain = $('#rvmAgain');
   if (rvmDoneClose) rvmDoneClose.addEventListener('click', function () { closeRvModal(); setTimeout(resetRvForm, 300); });
-  if (rvmFailClose) rvmFailClose.addEventListener('click', closeRvModal);
+  if (rvmAgain) rvmAgain.addEventListener('click', function () {
+    copyText(rvmText).then(function () {
+      toast('후기 내용을 다시 복사했어요. 카카오톡 채널에 붙여넣어 보내 주세요.');
+    }).catch(function () {
+      var pre = $('#rvmDoneCopy');
+      if (pre) {
+        var r = document.createRange();
+        r.selectNodeContents(pre);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(r);
+      }
+      toast('아래 내용을 길게 눌러 복사해 주세요.');
+    });
+  });
 
   /* 별점 */
   var rvmStars = $$('.rvm-star'), rvmRateVal = $('#rvmRateVal');
@@ -2445,23 +2451,21 @@
     $('#rvmNameErr').hidden = true;
     $('#rvmBodyErr').hidden = true;
     rvmSubmit.disabled = false;
-    rvmSubmit.textContent = '후기 보내기';
+    rvmSubmit.textContent = '후기 복사하고 카톡으로 보내기';
     rvmForm.hidden = false;
     rvmDone.hidden = true;
-    rvmFail.hidden = true;
+    rvmText = '';
+    if (rvmDoneCopy) rvmDoneCopy.textContent = '';
   }
 
-  function rvCopyText(text) {
-    return copyText(text);
-  }
-
-  function rvFallback(text) {
+  function rvDoneShow(text) {
+    rvmText = text;
+    if (rvmDoneCopy) rvmDoneCopy.textContent = text;
     rvmForm.hidden = true;
-    rvmDone.hidden = true;
-    rvmFail.hidden = false;
-    if (rvmFailCopy) rvmFailCopy.textContent = text;
-    rvCopyText(text).catch(function () {});
-    var k = rvmFail.querySelector('.btn-gold');
+    rvmDone.hidden = false;
+    rvmSubmit.disabled = false;
+    rvmSubmit.textContent = '후기 복사하고 카톡으로 보내기';
+    var k = $('#rvmKakao');
     if (k) k.focus();
   }
 
@@ -2482,50 +2486,24 @@
 
     var dateVal = ($('#rvmDate').value || '').trim();
     var hallVal = ($('#rvmHall').value || '').trim();
-    var starTxt = rvmRating.toFixed(1) + '점';
+    var stars = '';
+    for (var i = 0; i < rvmRating; i++) stars += '★';
     var plain =
-      '[담아결 홈페이지 촬영 후기]\n' +
-      '성함: ' + name + '\n' +
-      (dateVal ? '예식일: ' + dateVal + '\n' : '') +
-      (hallVal ? '예식장: ' + hallVal + '\n' : '') +
-      '별점: ' + starTxt + '\n\n' +
-      body;
+      '[담아결 촬영 후기]\n' +
+      '· 성함 : ' + name + '\n' +
+      '· 예식일 : ' + (dateVal || '미입력') + '\n' +
+      '· 예식장 : ' + (hallVal || '미입력') + '\n' +
+      '· 별점 : ' + stars + ' (' + rvmRating.toFixed(1) + '점)\n' +
+      '· 후기 : ' + body;
 
     rvmSubmit.disabled = true;
-    rvmSubmit.textContent = '보내는 중…';
+    rvmSubmit.textContent = '복사 중…';
 
-    var payload = {
-      _subject: '[담아결 홈페이지] 새 고객 후기가 도착했습니다',
-      _captcha: 'false',
-      _template: 'table',
-      '성함': name,
-      '예식일': dateVal || '-',
-      '예식장': hallVal || '-',
-      '별점': starTxt,
-      '후기내용': body
-    };
-
-    fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('status ' + res.status);
-      return res.json().catch(function () { return {}; });
-    }).then(function (data) {
-      if (data && data.success !== undefined && String(data.success) !== 'true') {
-        throw new Error('formsubmit: ' + (data.message || 'not activated'));
-      }
-      rvmForm.hidden = true;
-      rvmFail.hidden = true;
-      rvmDone.hidden = false;
-      rvmSubmit.disabled = false;
-      rvmSubmit.textContent = '후기 보내기';
-      var d = $('#rvmDoneClose'); if (d) d.focus();
+    copyText(plain).then(function () {
+      rvDoneShow(plain);
     }).catch(function () {
-      rvmSubmit.disabled = false;
-      rvmSubmit.textContent = '후기 보내기';
-      rvFallback(plain);
+      rvDoneShow(plain);
+      toast('자동 복사가 되지 않았어요. 아래 후기 내용을 길게 눌러 복사해 주세요.');
     });
   });
 
