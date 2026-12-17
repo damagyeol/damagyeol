@@ -489,6 +489,7 @@
   .opt-list li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12px;line-height:1.65;border-bottom:1px solid rgba(42,37,33,.08)}
   .opt-list li:last-child{border-bottom:0}
   .opt-list .nm{color:var(--muted)}
+  .opt-list .nm small{display:block;font-size:10px;line-height:1.45;letter-spacing:.01em;color:rgba(42,37,33,.42)}
   .opt-list .pr{flex:none;font-family:var(--latin);font-size:13px;letter-spacing:.02em;color:var(--text);white-space:nowrap}
   .opt-list .pr.free{color:var(--gold-d)}
   .opt-note{
@@ -1578,7 +1579,7 @@
             <li><span class="nm">메이크업샵 촬영</span><span class="pr">+100,000</span></li>
             <li><span class="nm">연회장 · 폐백</span><span class="pr">+50,000</span></li>
             <li><span class="nm">선연출 · 선원판</span><span class="pr">+50,000</span></li>
-            <li><span class="nm">지인 인터뷰</span><span class="pr">+30,000</span></li>
+            <li><span class="nm">지인 인터뷰 6팀<small>기본 4팀 → 6팀 업그레이드</small></span><span class="pr">+30,000</span></li>
             <li><span class="nm">출장비 · 서울</span><span class="pr free">무료</span></li>
             <li><span class="nm">출장비 · 서울 외 전국</span><span class="pr">3만~40만 원</span></li>
           </ul>
@@ -1664,7 +1665,7 @@
           <label class="chk"><input type="checkbox" id="opt-makeup"><span>메이크업샵<small>+100,000원</small></span></label>
           <label class="chk"><input type="checkbox" id="opt-banquet"><span>연회장 · 폐백<small>+50,000원</small></span></label>
           <label class="chk"><input type="checkbox" id="opt-pre"><span>선연출 · 선원판<small>+50,000원</small></span></label>
-          <label class="chk"><input type="checkbox" id="opt-interview"><span>지인 인터뷰<small>+30,000원</small></span></label>
+          <label class="chk"><input type="checkbox" id="opt-interview"><span>지인 인터뷰 6팀<small>+30,000원 · 기본 4팀</small></span></label>
         </div>
       </div>
     </form>
@@ -1814,7 +1815,7 @@
     </details>
     <details>
       <summary><span class="q">Q.</span>부모님 영상편지와 인터뷰도 포함인가요?</summary>
-      <div class="a"><p>부모님 영상편지는 기본 포함입니다. 지인 인터뷰는 3만 원 추가 옵션으로 함께 진행할 수 있으며, 필요하실 때 상담에서 편하게 말씀해 주세요.</p></div>
+      <div class="a"><p>부모님 영상편지는 기본 포함입니다. 지인 인터뷰는 기본 4팀 기준이고, 3만 원을 더하시면 6팀까지 늘릴 수 있습니다(지인 인터뷰 6팀 업그레이드). 필요하실 때 상담에서 편하게 말씀해 주세요.</p></div>
     </details>
     <details>
       <summary><span class="q">Q.</span>서울 밖이어도 출장이 되나요?</summary>
@@ -2107,7 +2108,7 @@
     { el: $('#opt-makeup'), label: '메이크업샵 촬영', amount: 100000, optName: '메이크업샵' },
     { el: $('#opt-banquet'), label: '연회장 · 폐백', amount: 50000, optName: '연회장·폐백' },
     { el: $('#opt-pre'), label: '선연출 · 선원판', amount: 50000, optName: '선연출·선원판' },
-    { el: $('#opt-interview'), label: '지인 인터뷰', amount: 30000, optName: '지인 인터뷰 (+30,000원)' }
+    { el: $('#opt-interview'), label: '지인 인터뷰 6팀', amount: 30000, optName: '지인 인터뷰 6팀 (+30,000원)' }
   ];
   var dateEl = $('#ex-date'), timeEl = $('#ex-time'), hallEl = $('#ex-hall'), regionEl = $('#ex-region');
   var interviewEl = $('#opt-interview');
