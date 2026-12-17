@@ -1030,8 +1030,9 @@
   }
   .rvm-done-t{margin:0;font-family:var(--serif);font-size:16.5px;line-height:1.6;color:var(--text)}
   .rvm-done-s{margin:0;font-size:12.5px;line-height:1.85;color:var(--muted)}
-  .rvm-done .btn{width:100%;height:50px}
-  @media (min-width:520px){.rvm-done .btn{width:auto;min-width:230px}}
+  .rvm-done-acts{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+  .rvm-done-acts .btn{width:100%;height:50px}
+  @media (min-width:520px){.rvm-done-acts .btn{width:auto;min-width:0;flex:0 0 auto}}
   .rvm-done-copy{margin:0;padding:11px 13px;width:100%;max-height:170px;overflow:auto;white-space:pre-wrap;
     font-family:var(--sans);font-size:11.5px;line-height:1.75;color:var(--muted);
     border:1px solid rgba(42,37,33,.14);background:#fff}
@@ -1950,9 +1951,11 @@
       <p class="rvm-done-t">후기 내용이 복사되었어요</p>
       <p class="rvm-done-s">아래 버튼을 눌러 담아결 카카오톡 채널 채팅창에 붙여넣어 보내 주세요. 대표님 확인 후 홈페이지에 소중히 반영됩니다.</p>
       <pre class="rvm-done-copy" id="rvmDoneCopy"></pre>
-      <a class="btn btn-gold" id="rvmKakao" href="https://pf.kakao.com/_xdxdpKX/friend" target="_blank" rel="noopener">💬 카카오톡 채널 열기</a>
-      <button type="button" class="btn btn-line-d" id="rvmAgain">다시 복사하기</button>
-      <button type="button" class="btn btn-line-d" id="rvmDoneClose">닫기</button>
+      <div class="rvm-done-acts">
+        <a class="btn btn-gold" id="rvmKakao" href="https://pf.kakao.com/_xdxdpKX/friend" target="_blank" rel="noopener">💬 카카오톡 채널 열기</a>
+        <button type="button" class="btn btn-line-d" id="rvmAgain">다시 복사하기</button>
+        <button type="button" class="btn btn-line-d" id="rvmDoneClose">닫기</button>
+      </div>
     </div>
   </div>
 </div>
