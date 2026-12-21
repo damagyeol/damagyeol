@@ -131,7 +131,7 @@
     position:fixed;inset:0;z-index:75;
     background:rgba(14,12,10,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     display:flex;flex-direction:column;justify-content:center;
-    padding:88px 26px 40px;
+    padding:88px 26px 40px;overflow-y:auto;
     transform:translateY(-102%);visibility:hidden;
     transition:transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s;
   }
@@ -152,7 +152,7 @@
     .nav.scrolled{padding:12px 34px}
     .nav-brand img{height:24px}
     .nav.scrolled .nav-brand img{height:20px}
-    .nav-links{display:flex}
+    .nav-links{display:flex;gap:22px}
     .nav-cta{display:inline-flex}
     .nav-burger{display:none}
     .mnav{display:none}
@@ -1053,6 +1053,83 @@
     display:flex;align-items:center;justify-content:center;
     font-size:17px;color:rgba(247,242,232,.85);border:1px solid rgba(247,242,232,.28);
   }
+
+  /* ---------------- benefit (짝꿍 추천 · 후기 혜택) ---------------- */
+  .benefit-sec{
+    background:var(--ink);color:var(--ivory);position:relative;overflow:hidden;
+    border-top:1px solid rgba(247,242,232,.1);
+  }
+  .benefit-sec::before{
+    content:"";position:absolute;left:-12%;top:-20%;width:64%;height:72%;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(201,169,106,.15),rgba(201,169,106,0) 70%);
+  }
+  .benefit-sec > *{position:relative}
+  .bf-wrap{
+    max-width:1180px;margin:0 auto;padding:0 22px;
+    display:grid;gap:26px;
+  }
+  @media (min-width:1060px){.bf-wrap{padding:0 34px}}
+  @media (min-width:940px){
+    .bf-wrap{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:34px;align-items:start}
+  }
+  .bf-card{
+    position:relative;margin:0;padding:14px;
+    border:1px solid rgba(201,169,106,.36);
+    background:linear-gradient(160deg,rgba(201,169,106,.13),rgba(247,242,232,.02) 62%);
+    box-shadow:0 34px 70px -40px rgba(0,0,0,.9);
+  }
+  .bf-card img{width:100%;height:auto;border:1px solid rgba(201,169,106,.2)}
+  .bf-save{display:grid;gap:10px;margin-top:12px}
+  .bf-save .btn{width:100%;height:52px}
+  .bf-hint{margin:0;font-size:10.5px;line-height:1.75;color:rgba(247,242,232,.46);text-align:center}
+  .bf-copies{display:grid;gap:16px;align-content:start}
+  .bf-copy-card{
+    border:1px solid rgba(247,242,232,.14);
+    background:linear-gradient(160deg,rgba(247,242,232,.055),rgba(247,242,232,.015));
+    padding:22px 20px 20px;
+    transition:border-color .4s ease;
+  }
+  .bf-copy-card:hover{border-color:rgba(201,169,106,.4)}
+  .bf-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+  .bf-no{font-family:var(--latin);font-size:11px;letter-spacing:.2em;color:rgba(201,169,106,.9)}
+  .bf-title{
+    margin:0;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.5;
+    letter-spacing:-.01em;color:var(--ivory);
+  }
+  .bf-tag{
+    display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+    border:1px solid rgba(201,169,106,.45);background:rgba(201,169,106,.1);
+    font-size:10px;letter-spacing:.04em;color:#e8d6b4;
+  }
+  .bf-text{
+    margin:12px 0 0;padding:15px 15px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
+    background:rgba(18,16,14,.6);border:1px solid rgba(247,242,232,.16);
+    font-family:var(--sans);font-weight:300;font-size:12.5px;line-height:1.9;color:rgba(247,242,232,.88);
+  }
+  .bf-acts{display:grid;gap:9px;margin-top:12px}
+  .bf-acts .btn{width:100%;height:50px;font-size:13px}
+  .bf-btn-copy{border:1px solid rgba(201,169,106,.55);color:#e8d6b4;background:rgba(201,169,106,.08)}
+  .bf-btn-copy:hover{background:rgba(201,169,106,.18)}
+  .bf-btn-copy.is-done{border-color:rgba(183,211,176,.7);color:#d4e8cd;background:rgba(183,211,176,.12)}
+  .bf-btn-kakao{background:linear-gradient(120deg,#d5b57a,#b8955c 60%,#a3854f);color:#1a1613}
+  .bf-btn-kakao:hover{transform:translateY(-2px)}
+  .bf-review{max-width:1180px;margin:26px auto 0;padding:0 22px}
+  @media (min-width:1060px){.bf-review{padding:0 34px}}
+  .bf-review-in{
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+    padding:16px 18px;border:1px solid rgba(201,169,106,.3);
+    background:linear-gradient(130deg,rgba(201,169,106,.14),rgba(201,169,106,.02) 72%);
+    font-size:12px;line-height:1.8;color:rgba(247,242,232,.76);
+  }
+  .bf-review-in p{margin:0}
+  .bf-review-in b{font-weight:500;color:#f0e3ca}
+  .bf-review-in .link-line{flex:none}
+  @media (min-width:760px){
+    .bf-review-in{flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
+  }
+  @media (min-width:1120px){
+    .nav-links{gap:30px}
+  }
 </style>
 </head>
 <body id="top">
@@ -1067,6 +1144,7 @@
     <a href="#camera">촬영 방식</a>
     <a href="#package">구성 · 가격</a>
     <a href="#estimate">예상 금액</a>
+    <a href="#benefit">혜택</a>
     <a href="#invite">청첩장</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -1085,6 +1163,7 @@
   <a class="mlink" href="#camera">촬영 방식 <em>1인 2캠</em></a>
   <a class="mlink" href="#package">구성 · 가격 <em>Best selection</em></a>
   <a class="mlink" href="#estimate">예상 금액 <em>Estimate</em></a>
+  <a class="mlink" href="#benefit">짝꿍 추천 · 후기 혜택 <em>Benefit</em></a>
   <a class="mlink" href="#invite">모바일 청첩장 <em>Invitation</em></a>
   <a class="mlink" href="#faq">FAQ <em>Q&amp;A</em></a>
   <a class="btn btn-gold" href="https://pf.kakao.com/_xdxdpKX/friend" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
@@ -1699,10 +1778,82 @@
   </div>
 </section>
 
+<!-- ================= BENEFIT ================= -->
+<section class="sec benefit-sec dark" id="benefit">
+  <div class="sec-head reveal">
+    <p class="eyebrow"><span class="num">06</span>Benefit</p>
+    <h2 class="h2">짝꿍 추천 · 후기 혜택</h2>
+    <p class="lead">소중한 분께 담아결의 기록을 소개해 주세요. 추천하신 분도, 소개받으신 분도 각 1만원 혜택을 받으실 수 있어요. 아래 카드를 저장해 보내거나, 문구를 그대로 복사해 카톡으로 전해 주세요.</p>
+  </div>
+
+  <div class="bf-wrap">
+    <div class="bf-visual reveal">
+      <figure class="bf-card">
+        <img src="assets/damagyeol-referral-review-card.png" alt="짝꿍 추천 · 후기 혜택 카드 — 짝꿍 추천 각 1만원 혜택, 후기 인증 3만원 페이백" width="2160" height="2700" loading="lazy" decoding="async">
+      </figure>
+      <div class="bf-save">
+        <a class="btn btn-gold" href="assets/damagyeol-referral-review-card.png" download="담아결_짝꿍추천_후기혜택_카드.png">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5v7.2M3.9 5.8 7 8.9l3.1-3.1M2 12.2h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          혜택 카드 이미지 저장
+        </a>
+        <p class="bf-hint">버튼을 누르면 카드 이미지가 저장됩니다. 모바일에서는 카드를 길게 눌러 저장할 수도 있어요.</p>
+      </div>
+    </div>
+
+    <div class="bf-copies">
+      <article class="bf-copy-card reveal">
+        <div class="bf-head">
+          <span class="bf-no">01</span>
+          <h3 class="bf-title">지인에게 담아결 소개할 때</h3>
+          <span class="bf-tag">보내는 분용</span>
+        </div>
+        <pre class="bf-text" id="bfText1">예식 영상 알아보고 있으면 담아결 필름 한 번 봐봐! 1인 2캠 4K로 메인캠·고정캠 원본까지 다 주고 기록형이라 깔끔해. 상담할 때 내 이름이랑 예식일 말하면 둘 다 1만원씩 혜택 받을 수 있대 → https://pf.kakao.com/_xdxdpKX/friend</pre>
+        <div class="bf-acts">
+          <button type="button" class="btn bf-btn-copy" data-copy="bfText1">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="8" height="8" rx="1.2" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 4.5v-1a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1" stroke="currentColor" stroke-width="1.1"/></svg>
+            <span class="lbl">문구 복사하기</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="bf-copy-card reveal">
+        <div class="bf-head">
+          <span class="bf-no">02</span>
+          <h3 class="bf-title">소개받고 상담 신청할 때</h3>
+          <span class="bf-tag">받는 분용</span>
+        </div>
+        <pre class="bf-text" id="bfText2">안녕하세요! 짝꿍 추천으로 본식 DVD 문의드려요 :)
+· 추천인 성함 / 예식일: (예: 김담아 / 27.05.01)
+· 내 예식일 / 시간:
+· 예식장 / 홀 이름:</pre>
+        <div class="bf-acts">
+          <button type="button" class="btn bf-btn-copy" data-copy="bfText2">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="8" height="8" rx="1.2" stroke="currentColor" stroke-width="1.1"/><path d="M9.5 4.5v-1a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1" stroke="currentColor" stroke-width="1.1"/></svg>
+            <span class="lbl">문구 복사하기</span>
+          </button>
+          <a class="btn bf-btn-kakao" href="https://pf.kakao.com/_xdxdpKX/friend" target="_blank" rel="noopener">
+            <svg width="14" height="13" viewBox="0 0 16 15" fill="none" aria-hidden="true"><path d="M8 1C4.13 1 1 3.5 1 6.6c0 2 1.3 3.75 3.3 4.75-.15.55-.55 2-.63 2.3-.1.4.14.4.3.29.12-.09 1.9-1.32 2.68-1.86.44.06.9.09 1.35.09 3.87 0 7-2.5 7-5.57S11.87 1 8 1Z" fill="currentColor"/></svg>
+            카카오톡 채널로 문의하기
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="bf-review reveal">
+    <div class="bf-review-in">
+      <p>후기 인증 이벤트 · 인스타 · 스레드 · 블로그 · 카페, 또는 담아결 홈페이지 후기(#review)에 남겨주시면 확인 후 <b>3만원 페이백</b></p>
+      <a class="link-line" href="#review">후기 남기러 가기
+        <svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1 9 9 1M3.4 1H9v5.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= INVITATION ================= -->
 <section class="sec inv-sec" id="invite">
   <div class="sec-head reveal">
-    <p class="eyebrow"><span class="num">06</span>Invitation</p>
+    <p class="eyebrow"><span class="num">07</span>Invitation</p>
     <h2 class="h2">청첩장도<br>필름처럼</h2>
     <p class="lead">본식이 끝난 뒤에도 두 분의 하루가 이어지도록, 담아결 모바일 청첩장 <b style="font-weight:500">FILM DIARY</b>를 만들었습니다.</p>
   </div>
@@ -1736,7 +1887,7 @@
 <section class="sec story-sec" id="story">
   <div class="story">
     <div class="reveal">
-      <p class="eyebrow"><span class="num">07</span>Why Damagyeol</p>
+      <p class="eyebrow"><span class="num">08</span>Why Damagyeol</p>
       <p class="story-open" style="margin-top:16px">순간을 담고, 마음을 잇고,<br><span class="gold">추억에 결을 더하다.</span></p>
       <div class="story-body">
         <p>결혼식은 두 사람이 함께 만들어가는 새로운 시작이자, 평생 기억하고 싶은 소중한 하루입니다.</p>
@@ -1752,7 +1903,7 @@
 <!-- ================= PROCESS ================= -->
 <section class="sec proc-sec" id="process">
   <div class="sec-head reveal">
-    <p class="eyebrow"><span class="num">08</span>Process</p>
+    <p class="eyebrow"><span class="num">09</span>Process</p>
     <h2 class="h2">예약부터 납품까지</h2>
     <p class="lead">네 단계면 충분합니다. 어려운 건 저희가 준비합니다.</p>
   </div>
@@ -1792,7 +1943,7 @@
 <!-- ================= FAQ ================= -->
 <section class="sec faq-sec" id="faq">
   <div class="sec-head reveal">
-    <p class="eyebrow"><span class="num">09</span>FAQ</p>
+    <p class="eyebrow"><span class="num">10</span>FAQ</p>
     <h2 class="h2">자주 묻는 질문</h2>
   </div>
 
@@ -2328,6 +2479,34 @@
       toast('문장을 복사했어요. 채널 채팅창에 붙여넣어 보내 주세요.');
     }).catch(function () {
       toast('채널을 열었어요. 아래 문장을 복사해 붙여넣어 주세요.');
+    });
+  });
+
+  /* ---------- benefit: 짝꿍 추천 · 후기 혜택 문구 복사 ---------- */
+  $$('.bf-btn-copy').forEach(function (btn) {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    var label = btn.querySelector('.lbl');
+    var origLabel = label ? label.textContent : '';
+    var timer = null;
+    if (!target) return;
+    btn.addEventListener('click', function () {
+      var text = target.textContent.replace(/^\s+|\s+$/g, '');
+      copyText(text).then(function () {
+        toast('복사 완료! 카톡에 붙여넣기 해주세요');
+        btn.classList.add('is-done');
+        if (label) label.textContent = '복사 완료!';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('is-done');
+          if (label) label.textContent = origLabel;
+        }, 2400);
+      }).catch(function () {
+        var r = document.createRange();
+        r.selectNodeContents(target);
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(r);
+        toast('문구를 선택했어요. 길게 눌러 복사해 주세요.');
+      });
     });
   });
 
